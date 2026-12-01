@@ -6,20 +6,13 @@ export async function POST(request: NextRequest) {
     // リクエストボディを解析
     const body = await request.json()
     
-    console.log('Notion Webhook received:', body)
     
-    // Notion Webhookの署名検証（セキュリティ）
-    const notionSignature = request.headers.get('notion-signature')
+    // 共有シークレット必須（未設定なら受け付けない）。Notion側のWebhook URLに ?secret= を付けて登録する
     const webhookSecret = process.env.NOTION_WEBHOOK_SECRET
-    
-    if (webhookSecret && notionSignature) {
-      // 署名検証のロジック（実装推奨）
-      // const isValid = verifyNotionSignature(body, notionSignature, webhookSecret)
-      // if (!isValid) {
-      //   return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
-      // }
+    if (!webhookSecret || request.nextUrl.searchParams.get('secret') !== webhookSecret) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-    
+
     // Notionの変更イベントを処理
     if (body.type === 'page' || body.type === 'database') {
       // 関連するページを再生成
