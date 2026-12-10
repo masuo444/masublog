@@ -44,7 +44,7 @@ Vercelダッシュボードで以下の環境変数を追加：
 
 ```bash
 # Notion API Settings
-NOTION_TOKEN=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
+NOTION_TOKEN=YOUR_NOTION_TOKEN
 NOTION_DATABASE_ID=22163581c6c58071bcebc7244cff2c8a
 
 # Webhook & Revalidation Settings
